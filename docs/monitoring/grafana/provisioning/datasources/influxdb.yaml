@@ -1,0 +1,15 @@
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB-Network
+    type: influxdb
+    access: proxy
+    url: http://127.0.0.1:8086
+    isDefault: true
+    jsonData:
+      version: Flux
+      organization: xqt360
+      defaultBucket: network_metrics
+    secureJsonData:
+      token: "tzmm.98765-admin-token"
+    editable: false

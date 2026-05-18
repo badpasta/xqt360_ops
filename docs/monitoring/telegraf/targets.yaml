@@ -1,0 +1,48 @@
+# ============================================================
+# Network Monitoring Target Definitions
+# ============================================================
+# Add/remove targets here, then run:
+#   systemctl reload telegraf
+# ============================================================
+
+icmp_targets:
+  - name: "gateway"
+    host: "10.8.0.254"
+    interval: "30s"
+    tags:
+      role: gateway
+      location: office
+
+  - name: "vpn_server"
+    host: "vpn_01.sys.ops.bj1.norte-ai.com"
+    interval: "60s"
+    tags:
+      role: vpn
+      location: bj1
+
+  # Add more ICMP targets below
+  # - name: "dns-primary"
+  #   host: "8.8.8.8"
+  #   interval: "60s"
+
+http_targets:
+  - name: "google"
+    url: "https://www.google.com"
+    method: "GET"
+    interval: "60s"
+    expected_status: 200
+    timeout: "10s"
+    tags:
+      category: external
+
+  # Add more HTTP targets below
+  # - name: "internal-api"
+  #   url: "http://10.8.0.x:8080/health"
+  #   method: "GET"
+  #   interval: "30s"
+  #   expected_status: 200
+  #   timeout: "5s"
+
+snmp_devices:
+  # Populated after device discovery
+  # Commented out until devices are identified
